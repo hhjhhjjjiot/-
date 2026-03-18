@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى هاجر</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #fff5f7;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* تصميم الزر */
+        #revealBtn {
+            padding: 15px 30px;
+            font-size: 20px;
+            cursor: pointer;
+            background-color: #ff4d6d;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.3);
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        #revealBtn:hover {
+            background-color: #ff758f;
+            transform: scale(1.05);
+        }
+
+        /* حاوية القلب */
+        #heartContainer {
+            display: none;
+            text-align: center;
+            animation: fadeIn 1s ease-in;
+        }
+
+        /* رسم القلب باستخدام CSS */
+        .heart {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            background-color: #ff4d6d;
+            margin: 50px auto;
+            transform: rotate(-45deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: beat 0.8s infinite alternate;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: "";
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background-color: #ff4d6d;
+            border-radius: 50%;
+        }
+
+        .heart::before {
+            top: -75px;
+            left: 0;
+        }
+
+        .heart::after {
+            top: 0;
+            left: 75px;
+        }
+
+        /* حرف H داخل القلب */
+        .letter {
+            position: relative;
+            z-index: 1;
+            color: white;
+            font-size: 70px;
+            font-weight: bold;
+            transform: rotate(45deg); /* لتعديل ميلان الحرف مع القلب */
+        }
+
+        /* النص السفلي */
+        .message {
+            font-size: 28px;
+            color: #c9184a;
+            font-weight: bold;
+            margin-top: 80px;
+        }
+
+        /* حركات الأنميشن */
+        @keyframes beat {
+            to { transform: rotate(-45deg) scale(1.1); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <button id="revealBtn">اضغط هنا يا هاجر ❤️</button>
+
+    <div id="heartContainer">
+        <div class="heart">
+            <span class="letter">H</span>
+        </div>
+        <div class="message">بحبك يا هاجر</div>
+    </div>
+
+    <script>
+        const btn = document.getElementById('revealBtn');
+        const container = document.getElementById('heartContainer');
+
+        btn.addEventListener('click', () => {
+            btn.style.display = 'none'; // إخفاء الزر
+            container.style.display = 'block'; // إظهار القلب والنص
+        });
+    </script>
+
+</body>
+</html>
