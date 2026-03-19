@@ -2,128 +2,108 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>إلى هاجر</title>
+    <title>لعبة البيضة</title>
     <style>
         body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             height: 100vh;
+            background-color: #f0f2f5;
             margin: 0;
-            background-color: #fff5f7;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
-
-        /* تصميم الزر */
-        #revealBtn {
-            padding: 15px 30px;
-            font-size: 20px;
+        .container {
+            text-align: center;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        #egg {
+            font-size: 100px;
             cursor: pointer;
-            background-color: #ff4d6d;
+            user-select: none;
+            transition: transform 0.1s;
+            margin: 20px 0;
+            display: none;
+        }
+        #egg:active {
+            transform: scale(0.9);
+        }
+        input {
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            margin-bottom: 10px;
+            width: 80%;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #ff4757;
             color: white;
             border: none;
-            border-radius: 50px;
-            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.3);
-            transition: transform 0.2s, background-color 0.2s;
+            border-radius: 5px;
+            cursor: pointer;
         }
-
-        #revealBtn:hover {
-            background-color: #ff758f;
-            transform: scale(1.05);
-        }
-
-        /* حاوية القلب */
-        #heartContainer {
-            display: none;
-            text-align: center;
-            animation: fadeIn 1s ease-in;
-        }
-
-        /* رسم القلب باستخدام CSS */
-        .heart {
-            position: relative;
-            width: 150px;
-            height: 150px;
-            background-color: #ff4d6d;
-            margin: 50px auto;
-            transform: rotate(-45deg);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            animation: beat 0.8s infinite alternate;
-        }
-
-        .heart::before,
-        .heart::after {
-            content: "";
-            position: absolute;
-            width: 150px;
-            height: 150px;
-            background-color: #ff4d6d;
-            border-radius: 50%;
-        }
-
-        .heart::before {
-            top: -75px;
-            left: 0;
-        }
-
-        .heart::after {
-            top: 0;
-            left: 75px;
-        }
-
-        /* حرف H داخل القلب */
-        .letter {
-            position: relative;
-            z-index: 1;
-            color: white;
-            font-size: 70px;
+        #message {
+            font-size: 1.5rem;
             font-weight: bold;
-            transform: rotate(45deg); /* لتعديل ميلان الحرف مع القلب */
-        }
-
-        /* النص السفلي */
-        .message {
-            font-size: 28px;
-            color: #c9184a;
-            font-weight: bold;
-            margin-top: 80px;
-        }
-
-        /* حركات الأنميشن */
-        @keyframes beat {
-            to { transform: rotate(-45deg) scale(1.1); }
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+            color: #2f3542;
+            margin-top: 20px;
         }
     </style>
 </head>
 <body>
 
-    <button id="revealBtn">اضغط هنا يا هاجر ❤️</button>
-
-    <div id="heartContainer">
-        <div class="heart">
-            <span class="letter">H</span>
-        </div>
-        <div class="message">بحبك يا هاجر</div>
+<div class="container">
+    <div id="setup">
+        <h2>كم عمرك؟</h2>
+        <input type="number" id="ageInput" placeholder="اكتب عمرك هنا...">
+        <br>
+        <button onclick="startGame()">ابدأ</button>
     </div>
 
-    <script>
-        const btn = document.getElementById('revealBtn');
-        const container = document.getElementById('heartContainer');
+    <div id="gameArea">
+        <div id="egg" onclick="crackEgg()">🥚</div>
+        <div id="message"></div>
+    </div>
+</div>
 
-        btn.addEventListener('click', () => {
-            btn.style.display = 'none'; // إخفاء الزر
-            container.style.display = 'block'; // إظهار القلب والنص
-        });
-    </script>
+<script>
+    let clicks = 0;
+
+    function startGame() {
+        const age = document.getElementById('ageInput').value;
+        if (age === "") {
+            alert("من فضلك اكتب عمرك أولاً!");
+            return;
+        }
+        
+        document.getElementById('setup').style.display = 'none';
+        document.getElementById('egg').style.display = 'block';
+        document.getElementById('message').innerText = "اكسر البيضة!";
+    }
+
+    function crackEgg() {
+        clicks++;
+        const egg = document.getElementById('egg');
+        const message = document.getElementById('message');
+
+        if (clicks === 1) {
+            egg.innerText = "🥚"; // اهتزاز خفيف
+            message.innerText = "كمان مرة...";
+        } else if (clicks === 2) {
+            egg.innerText = "🐣"; 
+            message.innerText = "قربت تطلع!";
+        } else if (clicks === 3) {
+            egg.innerText = "😂";
+            message.innerText = "قربت تموت!";
+            egg.style.pointerEvents = 'none'; // توقف عن الضغط
+        }
+    }
+</script>
 
 </body>
 </html>
