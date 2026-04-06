@@ -1,30 +1,234 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="ltr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shadow VPN | Void Heart</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>نظام استرداد الطوارئ - معالجة البيانات</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #0a0e1a;
+            font-family: 'Courier New', 'Fira Code', monospace;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #00ffcc;
+            overflow: hidden;
+        }
+        .screen {
+            width: 90%;
+            max-width: 800px;
+            background: #0f121f;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(0, 255, 204, 0.3);
+            border: 1px solid #00ffcc88;
+            overflow: hidden;
+        }
+        .header {
+            background: #080b14;
+            padding: 15px 20px;
+            border-bottom: 1px solid #00ffcc44;
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+        }
+        .header span:first-child { color: #ff5555; }
+        .header span:last-child { color: #ffaa44; }
+        .terminal {
+            padding: 25px;
+            background: #000000aa;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .line {
+            font-size: 16px;
+            letter-spacing: 0.5px;
+            border-left: 3px solid #00ffcc;
+            padding-left: 12px;
+            animation: fadeSlide 0.3s ease;
+        }
+        .progress-container {
+            margin-top: 15px;
+            background: #1e1f2e;
+            border-radius: 12px;
+            height: 24px;
+            overflow: hidden;
+            border: 1px solid #00ffcc55;
+        }
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #00cc99, #00ffcc);
+            transition: width 0.2s linear;
+        }
+        .status {
+            font-size: 14px;
+            color: #88ffdd;
+            margin-top: 12px;
+            text-align: center;
+        }
+        .info-panel {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            gap: 10px;
+        }
+        .info-card {
+            background: #1a1f2e;
+            border: 1px solid #3a4a6e;
+            padding: 8px;
+            text-align: center;
+            font-size: 12px;
+            color: #8aaadd;
+            border-radius: 8px;
+            flex: 1;
+            font-family: monospace;
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .blink { animation: blink-anim 1.2s step-end infinite; }
+        @keyframes blink-anim { 0%,100%{opacity:1;} 50%{opacity:0;} }
+    </style>
 </head>
 <body>
-
-    <div class="void-background"></div>
-
-    <div class="app-container">
-        <h1 class="title">SHADOW TEAM</h1>
-        
-        <div class="soul-button" id="mainButton">
-            <div class="inner-spirit"></div>
-            <div class="orbit-ring"></div>
+<div class="screen">
+    <div class="header">
+        <span>⚡ SYSTEM v.9.1.2</span>
+        <span>🔒 ACCESS: ADMINISTRATOR</span>
+    </div>
+    <div class="terminal" id="terminal">
+        <div class="line">> تم تفعيل وضع الاسترداد العاجل (Emergency Recovery Mode)</div>
+        <div class="line">> اكتشاف الأجهزة المتصلة... ✓</div>
+        <div class="line">> تهيئة قنوات النقل الآمن... ✓</div>
+        <div class="line">> جاري سحب الملفات من التخزين المحلي...</div>
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
         </div>
-
-        <div class="status-box">
-            <p id="statusLabel">DORMANT</p>
-            <span id="subStatus">Tap to Awaken the Void</span>
+        <div class="status" id="statusText">0% - مسح القرص الصلب...</div>
+        <div class="info-panel">
+            <div class="info-card">📁 0/1248 ملف</div>
+            <div class="info-card">💾 0/512 جيجابايت</div>
+            <div class="info-card">⏳ 00:00</div>
         </div>
     </div>
+</div>
 
-    <script src="script.js"></script>
+<script>
+    let progress = 0;
+    const progressBar = document.getElementById('progressBar');
+    const statusText = document.getElementById('statusText');
+    const terminalDiv = document.getElementById('terminal');
+
+    const fakeMessages = [
+        "جارٍ نسخ الملفات الشخصية (Documents & Settings)...",
+        "نقل البيانات إلى خادم خارجي... 192.168.1.45",
+        "تجميع سجل المتصفحات وكلمات المرور المخزنة...",
+        "استخراج مفاتيح SSH وملفات الـ .env...",
+        "تحميل قاعدة بيانات المستخدمين...",
+        "تشفير النسخة الاحتياطية المحلية...",
+        "إرسال العينات إلى المحلل البعيد...",
+        "مسح الصور ومقاطع الفيديو...",
+        "حذف الأصل من الجهاز بعد النقل...",
+        "التحقق من سلامة البيانات المنسوخة..."
+    ];
+
+    let msgIndex = 0;
+
+    function addMessage(text) {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = 'line';
+        msgDiv.innerText = '> ' + text;
+        terminalDiv.insertBefore(msgDiv, terminalDiv.children[terminalDiv.children.length - 3]);
+        const allLines = document.querySelectorAll('.line');
+        if (allLines.length > 12) allLines[0].remove();
+        terminalDiv.scrollTop = terminalDiv.scrollHeight;
+    }
+
+    function updateProgress() {
+        if (progress < 100) {
+            let increment = Math.floor(Math.random() * 7) + 2;
+            progress = Math.min(progress + increment, 100);
+            progressBar.style.width = progress + '%';
+            statusText.innerText = `${progress}% - ${fakeMessages[msgIndex % fakeMessages.length]}...`;
+            msgIndex++;
+
+            const infoCards = document.querySelectorAll('.info-card');
+            if (infoCards.length >= 3) {
+                let filesDone = Math.floor((progress / 100) * 2847);
+                let gbDone = ((progress / 100) * 388).toFixed(1);
+                infoCards[0].innerHTML = `📁 ${filesDone}/2847 ملف`;
+                infoCards[1].innerHTML = `💾 ${gbDone}/388 جيجابايت`;
+                let minutes = Math.floor((progress / 100) * 12);
+                let seconds = Math.floor(((progress / 100) * 720) % 60);
+                infoCards[2].innerHTML = `⏳ ${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')}`;
+            }
+
+            if (progress % 18 < 3 && progress < 98) {
+                let extraMsg = fakeMessages[Math.floor(Math.random() * fakeMessages.length)];
+                addMessage(extraMsg);
+            }
+
+            if (progress === 100) {
+                finishProcess();
+            } else {
+                let delay = Math.random() * 350 + 200;
+                setTimeout(updateProgress, delay);
+            }
+        }
+    }
+
+    function finishProcess() {
+        addMessage("==================== عملية سحب البيانات ====================");
+        addMessage("✓ تم نقل جميع الملفات القابلة للوصول بنجاح.");
+        addMessage("✓ تم إنشاء نسخة احتياطية مشفرة على الخادم البعيد (94.23.1.88).");
+        addMessage("⚠️ تم حذف الملفات الأصلية من هذا الجهاز وفقًا للسياسة الأمنية.");
+        addMessage("⚠️ سيتم إعادة تشغيل النظام خلال 30 ثانية لاستكمال التهيئة.");
+        addMessage("");
+        addMessage("للحصول على نسخة من بياناتك، تواصل مع الدعم: recovery@sys");
+        addMessage("");
+
+        statusText.innerText = "100% - اكتمل السحب! إعادة تشغيل إجبارية قريبًا";
+        statusText.style.color = "#ff8888";
+        progressBar.style.background = "linear-gradient(90deg, #ff4444, #aa2222)";
+
+        let countdown = 30;
+        const restartMsg = document.createElement('div');
+        restartMsg.className = 'line';
+        restartMsg.style.color = '#ffaa66';
+        restartMsg.innerText = `> إعادة التشغيل تلقائيًا خلال ${countdown} ثانية... اضغط أي مفتاح للإلغاء`;
+        terminalDiv.insertBefore(restartMsg, terminalDiv.children[terminalDiv.children.length - 3]);
+
+        const countdownInterval = setInterval(() => {
+            countdown--;
+            if (countdown <= 0) {
+                clearInterval(countdownInterval);
+                restartMsg.innerText = "> تم إعادة التشغيل...";
+                // شاشة سوداء نهائية تحاكي انطفاء الجهاز
+                setTimeout(() => {
+                    document.body.style.backgroundColor = "#000";
+                    document.body.innerHTML = "<div style='color:#333; text-align:center; margin-top:50vh; font-family:monospace;'>No bootable device -- insert system disk</div>";
+                }, 1500);
+            } else {
+                restartMsg.innerText = `> إعادة التشغيل تلقائيًا خلال ${countdown} ثانية... اضغط أي مفتاح للإلغاء`;
+            }
+        }, 1000);
+    }
+
+    setTimeout(() => {
+        updateProgress();
+        setTimeout(() => addMessage("جارٍ فك تشفير المعرف الفريد للجهاز..."), 800);
+        setTimeout(() => addMessage("تم العثور على 3,412 ملفًا قابلاً للسحب."), 1500);
+        setTimeout(() => addMessage("بدء نقل الدفعة الأولى..."), 2200);
+    }, 1000);
+</script>
 </body>
 </html>
